@@ -1,9 +1,9 @@
 import styles from "./SearchBar.module.css";
 import toast from "react-hot-toast";
-interface OnSubmitProps {
+interface SearchBarProps {
   onSubmit: (text: string) => void;
 }
-export default function SearchBar({ onSubmit }: OnSubmitProps) {
+export default function SearchBar({ onSubmit }: SearchBarProps) {
   const handleSubmit = (formData: FormData) => {
     const text = formData.get("query") as string;
     const trimmedText = text.trim();

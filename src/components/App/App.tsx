@@ -3,7 +3,7 @@ import SearchBar from "../SearchBar/SearchBar";
 import styles from "./App.module.css";
 import { fetchMovies } from "../../services/movieService";
 import MovieGrid from "../MovieGrid/MovieGrid";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Movie } from "../../types/movie";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import Loader from "../Loader/Loader";
@@ -31,19 +31,18 @@ export default function App() {
     setPage(1);
   };
 
-  const handleFetch = async (searchText: string) => {
-    const data = await fetchMovies(searchText, page);
-    if (data?.results.length === 0) {
-      toast("No movies found for your request.");
-    }
-    return data;
-  };
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["searchText", inputtedText, page],
-    queryFn: () => handleFetch(inputtedText),
+  const { data, isLoading, isError, isSuccess } = useQuery({
+    queryKey: ["movies", inputtedText, page],
+    queryFn: () => fetchMovies(inputtedText, page),
     enabled: inputtedText !== "",
     placeholderData: keepPreviousData,
   });
+
+  useEffect(() => {
+    if (data?.results.length === 0) {
+      toast("No movies found for your request.");
+    }
+  }, [isSuccess, data]);
 
   return (
     <div className={styles.app}>
